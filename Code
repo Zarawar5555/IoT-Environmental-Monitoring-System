@@ -1,0 +1,23 @@
+#include <LiquidCrystal.h>
+#include <DHT.h>
+int datapin=13;
+DHT HT(13, DHT11);
+float temp;
+float humidity;
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+void setup() {
+lcd.begin(16, 2);
+HT.begin();
+}
+void loop() {
+humidity=HT.readHumidity();
+temp=HT.readTemperature();
+lcd.setCursor(0,0);
+lcd.print("Temp:");
+lcd.print(temp);
+lcd.print("C");
+lcd.setCursor(0,1);
+lcd.print("Humidity:");
+lcd.print(humidity);
+lcd.print("%");
+}
